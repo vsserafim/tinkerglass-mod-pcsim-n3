@@ -1,0 +1,42 @@
+PC Sim N3 (serafim_pc_sim)
+Copyright (c) 2026 Serafim
+
+Licensed under the GNU Affero General Public License v3.0 or later. See LICENSE.
+
+It derives from two projects, changed on 2026-12-26 for the Goggles N3 and for Visor's PC Sim protocol:
+
+- video.c, the interface lock in pc_sim.c and the idea of waiting.sh come from PC Display
+  (https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay, commit 51423e0), AGPL-3.0-or-later, whose notice is
+  the one of tinkerglass, below.
+- the order the decoder is opened in, the newest-frame rule, the debug_hub functions and the takeover by a new
+  connection come from OpenN3Display (https://github.com/nitinbngowda/OpenN3Display, commit a5dc3e0),
+  Copyright (c) 2026 nitinbngowda and the authors named in its THIRD_PARTY_NOTICES.md, GPL-3.0-or-later. Section 13 of
+  that license allows combining it with AGPL-3.0 code; the text is at https://www.gnu.org/licenses/gpl-3.0.txt.
+
+Runs on tinkerglass, and its program includes two headers of its SDK (device/sdk/tg_status.h and tg_contract.h, commit
+965db8e0), whose notice follows.
+
+tinkerglass — mod platform for DJI Goggles 3
+Copyright (c) 2026 Zuim
+
+tinkerglass is based on two AGPL-3.0 projects by grom-labs and keeps their notices:
+
+-------------------------------------------------------------------------------
+toolya — https://toolya.dev
+Copyright (c) 2026 grom-labs
+
+Additional terms under section 7(b) of the GNU Affero General Public License v3
+(they apply to toolya and to every work based on it):
+
+  You must preserve the attribution "toolya — https://toolya.dev" and this NOTICE file
+  in all copies and modified versions you distribute or make available over a network,
+  and in the Appropriate Legal Notices of the program (the `--version` output of the CLI
+  and the "about"/footer area of the web interface), if it displays them.
+-------------------------------------------------------------------------------
+natartos
+Copyright (c) 2026 grom-labs
+
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+-------------------------------------------------------------------------------
+
+Licensed under the GNU Affero General Public License v3.0 or later. See LICENSE.

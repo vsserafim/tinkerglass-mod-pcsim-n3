@@ -1,0 +1,43 @@
+name: Test, build and release
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+# The three jobs use the same tinkerglass commit. Change it in all of them together.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: tinkerglass-org/tinkerglass
+          ref: 965db8e0f1bdfcf77db052e134f747b8fa7cbd3c
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: mods-external/serafim_pc_sim
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: 12.23.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      # one at a time: the three of them use TCP port 9153
+      - run: pnpm exec node --import tsx --import ./host/leftovers.ts --test --test-concurrency=1 mods-external/serafim_pc_sim/test/*.test.ts
+  build:
+    if: github.ref_type != 'tag'
+    uses: tinkerglass-org/tinkerglass/.github/workflows/mod-build.yaml@965db8e0f1bdfcf77db052e134f747b8fa7cbd3c
+  release:
+    needs: test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: tinkerglass-org/tinkerglass/.github/workflows/mod-release.yml@965db8e0f1bdfcf77db052e134f747b8fa7cbd3c

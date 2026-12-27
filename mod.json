@@ -1,0 +1,55 @@
+{
+  "$schema": "https://tinkerglass.org/contract/mod.schema.json",
+  "schema": 3,
+  "platforms": {
+    "zv300": "1.0.900"
+  },
+  "sdk": "^1.0.0",
+  "id": "serafim_pc_sim",
+  "name": "PC Sim N3",
+  "version": "0.1.2",
+  "summary": "Goggles N3 only: fly a PC simulator in the goggles, over USB.",
+  "description": "Only for the Goggles N3; on the Goggles 3, use PC Display. Use it on the ground, with the drone off: it covers the goggles' UI until you press Back. Plug the USB cable, open it and, on the PC, transmit to Goggles N3 with the VTX of Goggles Utils. It listens on TCP port 9153 while it is open, speaks the PC Sim protocol of Visor, decodes the H.264 in hardware and shows it on the video plane, always the newest frame. A separate program does it: nothing of this mod runs inside the goggles' UI, and nothing at all unless it is open. If it cannot start, or the decoder gives no picture, the goggles' UI comes back and this page says why. No head tracking and no sound.",
+  "authors": [
+    {
+      "name": "Serafim",
+      "github": "https://github.com/vsserafim"
+    }
+  ],
+  "license": "AGPL-3.0-or-later",
+  "maturity": "alpha",
+  "default": false,
+  "requires": {
+    "core.display": "^1.0.0",
+    "core.menu": "^1.0.0"
+  },
+  "build": {
+    "bins": {
+      "pc_sim": {
+        "src": ["pc_sim.c", "video.c"],
+        "cflags": ["-Wl,--export-dynamic"],
+        "libs": ["dl"]
+      }
+    }
+  },
+  "assets": ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES"],
+  "menu": [
+    { "label": "PC Sim N3", "page_label": "Open", "subtitle": "Fly a PC simulator, drone off", "run": "pc_sim", "priority": 210 }
+  ],
+  "home": {
+    "glyph": "display",
+    "idle": "Idle",
+    "hint": "On the ground, drone off",
+    "logs": [{ "label": "PC Sim N3", "file": "pc_sim.log" }]
+  },
+  "page": { "status": true },
+  "capabilities": [
+    "covers the goggles' UI with the PC's picture until Back is pressed",
+    "video plane and hardware video decoder, while open",
+    "listens on TCP port 9153, without a password, while open"
+  ],
+  "links": {
+    "source": "https://github.com/vsserafim/tinkerglass-mod-pcsim-n3",
+    "issues": "https://github.com/vsserafim/tinkerglass-mod-pcsim-n3/issues"
+  }
+}
