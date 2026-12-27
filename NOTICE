@@ -14,7 +14,7 @@ It derives from two projects, changed on 2026-12-26 for the Goggles N3 and for V
   that license allows combining it with AGPL-3.0 code; the text is at https://www.gnu.org/licenses/gpl-3.0.txt.
 
 Runs on tinkerglass, and its program includes two headers of its SDK (device/sdk/tg_status.h and tg_contract.h, commit
-965db8e0), whose notice follows.
+63d0d18), whose notice follows.
 
 tinkerglass — mod platform for DJI Goggles 3
 Copyright (c) 2026 Zuim

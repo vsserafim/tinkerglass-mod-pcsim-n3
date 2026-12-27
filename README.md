@@ -105,9 +105,9 @@ You need Linux, or WSL, with Node 24, pnpm and the Android NDK. The tests also n
 ```sh
 git clone https://github.com/tinkerglass-org/tinkerglass
 git clone https://github.com/vsserafim/tinkerglass-mod-pcsim-n3 tinkerglass/mods-external/serafim_pc_sim
-cd tinkerglass && git checkout 965db8e0 && pnpm install
+cd tinkerglass && git checkout 63d0d18 && pnpm install
 pnpm exec node --import tsx --import ./host/leftovers.ts --test --test-concurrency=1 mods-external/serafim_pc_sim/test/*.test.ts
-./tg dev pack --dir=mods-external/serafim_pc_sim
+pnpm tg dev pack --dir=mods-external/serafim_pc_sim
 ```
 
 ## Credits and license
