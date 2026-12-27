@@ -40,7 +40,7 @@ It is an early version that does one thing: it receives the video, shows it and 
 
 | Goggles Utils | Target | Frames per second |
 |---|---|---|
-| Newer than 0.3.0 | `Goggles N3: Tinkerglass (PC Sim)` | 120, already chosen |
+| 0.4.0 or newer | `Goggles N3: Tinkerglass (PC Sim)` | 120, already chosen |
 | 0.3.0 or older | `Visor (PC Sim)` | Change it to 120 |
 
 **Why 120, if DJI rates the screen of the Goggles N3 at 60 Hz?** Because each picture the screen takes is newer. In the simulation below, that is about
@@ -69,16 +69,19 @@ decode time. Please add it when you [open an issue](https://github.com/vsserafim
 - **On a real Goggles N3**, firmware `01.00.0900`, by the author, on December 26, 2026: version 0.1.0 showed the PC's screen sent by Goggles Utils,
   and version 0.1.2, with VTX at 120 frames per second and 50 Mb/s, was better to fly a simulator with than 60 and 100 had been. That is how it looked
   to the author, not a measurement.
-- **What the goggles reported in those sessions:** at 60, 100 and 120 frames per second, the display took every picture and dropped none. It does not mean
-  that all of them were seen: a display that replaces a picture may give it back like one that was shown.
+- **On the same goggles, later that night, with Goggles Utils 0.4.0** and its `Goggles N3: Tinkerglass (PC Sim)` target: a simulator at 120 frames per
+  second, 6 minutes at 30 Mb/s and 4 at 50 Mb/s in the PC's log. The author also had a session longer than 10 minutes, which was not timed. The screen
+  stayed on, and the drone's picture came back after the mod was closed, without restarting the goggles.
+- **What the goggles reported in those sessions:** at 60, 100 and 120 frames per second, the display took the pictures at the rate they came and reported
+  no drops. It does not mean that all of them were seen: a display that replaces a picture may give it back like one that was shown.
 - **In a simulation, not on goggles:** the program against a fake 60 Hz display that shows only the newest picture, with 4 ms to decode. From the capture
   on the PC to the display took 29 ms on average at 60 frames per second and 17 ms at 120. That the display of the Goggles N3 shows only the newest was
   measured by OpenN3Display. If it does not, the mod notices, holds fewer pictures and says so in the log.
 - **On the PC:** 26 automated tests against a fake version of DJI's video library, also with memory and thread sanitizers. The real VTX of Goggles Utils
   sent 1,440 frames in 12 seconds, at 120 per second, and all of them arrived intact.
 - **Not measured on the goggles:** the delay and the real rate of the screen.
-- **Not tested:** whether the goggles turn the screen off by themselves in a long session, and whether the drone's picture comes back after the mod is
-  closed without restarting the goggles. Check it on the ground before you fly.
+- **Only one pair of goggles was tested.** Check on the ground that the drone's picture comes back on yours before you fly. How long the screen stays on in
+  a very long session is not known.
 
 ## How it works
 
